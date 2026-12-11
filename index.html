@@ -353,6 +353,9 @@ $("#sugs").addEventListener("click",async e=>{const b=e.target.closest("[data-sa
 $("#saved").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;b.disabled=true;await del("outfits",b.dataset.del);outfits=outfits.filter(o=>o.id!==b.dataset.del);renderSaved()});
 function renderSaved(){$("#saved").innerHTML=outfits.map((o,i)=>outfitHtml(o,i,true)).join("");$("#nosaved").hidden=outfits.length>0}
 
+/* ---------- güncelleme kontrolü: eski sürüm önbellekte kaldıysa yenisini aç ---------- */
+const APP_VERSION="4";
+fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&String(v.version)!==APP_VERSION&&!location.search.includes("v="+v.version))location.replace(location.pathname+"?v="+v.version)}).catch(()=>{});
 /* ---------- başlangıç ---------- */
 (async()=>{
   renderTrend();
