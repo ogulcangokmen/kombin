@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kombin</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kombin">
@@ -43,7 +44,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tile.wait::after{content:"Tanınıyor…";position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:13px;font-weight:600}
 .drop{position:relative;display:block;border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer;background:var(--pink)}
 .drop b{display:block;font-size:19px}
-.drop input{position:absolute;opacity:0;pointer-events:none}
+.drop input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+html{overflow-x:hidden}
 .empty{color:var(--mut);padding:20px 0}
 .card{background:var(--card);border-radius:20px;padding:14px;margin:0 0 14px}
 .card h3{margin:0 0 8px;font-size:19px}
@@ -69,6 +71,30 @@ nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:re
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:42px}}
 [hidden]{display:none!important}
+/* telefon ayarı */
+html{-webkit-text-size-adjust:100%}
+button,label,.tile{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{overscroll-behavior-y:none}
+.sheet>div{padding-top:10px}
+.sheet>div::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet img{max-height:30vh}
+.sheet .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.sheet .acts{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--bg);padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin-top:8px}
+#go{width:100%}
+@media(max-width:420px){
+  main{padding-left:14px;padding-right:14px}
+  h1{font-size:30px}
+  h2{font-size:19px}
+  p.sub{font-size:15px;margin-bottom:12px}
+  .drop{padding:14px;border-radius:16px;font-size:15px}
+  .drop b{font-size:18px}
+  .grid{gap:6px}
+  .tag{font-size:12px;padding:1px 6px}
+  .card{padding:12px;border-radius:18px}
+  .collage{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tab{min-height:50px;font-size:13px}
+}
+@media(max-height:620px){.sheet img{max-height:22vh}}
 </style>
 </head>
 <body>
@@ -111,12 +137,11 @@ nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:re
 
 <div class="sheet" id="sheet"><div>
   <img id="s-img" alt="">
-  <label class="f" for="s-cat">Kategori</label><select id="s-cat"></select>
+  <div class="grid2"><div><label class="f" for="s-cat">Kategori</label><select id="s-cat"></select></div><div><label class="f" for="s-color">Renk</label><input id="s-color" type="text"></div></div>
   <label class="f" for="s-name">Ne olduğu</label><input id="s-name" type="text">
-  <label class="f" for="s-color">Renk</label><input id="s-color" type="text">
-  <label class="f" for="s-style">Stil</label><select id="s-style"></select>
-  <label class="f" for="s-season">Mevsim</label><select id="s-season"><option>Her mevsim</option><option>Kış</option><option>Bahar/Sonbahar</option><option>Yaz</option></select>
-  <div class="row" style="margin-top:16px"><button class="btn" id="s-save">Kaydet</button><button class="btn ghost" id="s-close">Kapat</button><button class="btn ghost" id="s-del" style="margin-left:auto">Sil</button></div>
+    <div class="grid2"><div><label class="f" for="s-style">Stil</label><select id="s-style"></select></div><div>
+  <label class="f" for="s-season">Mevsim</label><select id="s-season"><option>Her mevsim</option><option>Kış</option><option>Bahar/Sonbahar</option><option>Yaz</option></select></div></div>
+  <div class="row acts"><button class="btn" id="s-save">Kaydet</button><button class="btn ghost" id="s-close">Kapat</button><button class="btn ghost" id="s-del" style="margin-left:auto">Sil</button></div>
   <p class="msg err" id="s-confirm" hidden>Emin misin? <button class="btn" id="s-del2" style="margin-left:8px">Evet, sil</button></p>
 </div></div>
 
