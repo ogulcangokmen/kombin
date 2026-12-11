@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kombin</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kombin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arkadaşça, kendinden emin bir stil danışmanı; kısa Türkçe cümleler
+   IDEA: bir butiğin askı etiketi: her kıyafet etiketli bir kart, kombin bir askıdaki set
+   PICTURE: kişinin kendi kıyafet fotoğraflarından oluşan ızgara ve kombin kolajları
+   COLOUR and TYPE: beyaz zemin, mürekkep siyahı, kobalt mavisi vurgu, toz pembe destek; Familjen Grotesk
+   LAYOUT: tek sütun, üstte başlık, altta sabit üç sekme; 600px üstü ortalanmış dar gövde */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141416,#f2f1ee);--mut:light-dark(#6b6b72,#a3a2a8);--line:light-dark(#e6e4e0,#2c2c31);--card:light-dark(#f6f5f2,#1c1c20);--acc:light-dark(#2438e8,#7d8cff);--accInk:#fff;--pink:light-dark(#ffdbe3,#4a2530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 24px}
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}.gate form{width:100%;max-width:380px}
+h1{font-size:34px;line-height:1.05;margin:4px 0 4px;text-wrap:balance}
+h2{font-size:21px;margin:22px 0 10px}
+p.sub{color:var(--mut);margin:0 0 16px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:46px;border:0;border-radius:14px;padding:0 18px;background:var(--acc);color:var(--accInk);font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);border:0;padding:0;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);background:var(--bg);color:var(--ink);font-size:13px;padding:2px 8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chk{position:absolute;right:6px;top:6px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px}
+.tile.wait::after{content:"Tanınıyor…";position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:13px;font-weight:600}
+.drop{position:relative;display:block;border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer;background:var(--pink)}
+.drop b{display:block;font-size:19px}
+.drop input{position:absolute;opacity:0;pointer-events:none}
+.empty{color:var(--mut);padding:20px 0}
+.card{background:var(--card);border-radius:20px;padding:14px;margin:0 0 14px}
+.card h3{margin:0 0 8px;font-size:19px}
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-bottom:10px}
+.collage figure{margin:0}.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:var(--bg)}
+.collage figcaption{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.why{margin:0 0 6px}.tip{margin:0 0 10px;color:var(--mut);font-size:15px}
+.miss{font-size:15px;background:var(--pink);border-radius:10px;padding:6px 10px;margin:0 0 10px}
+textarea,input[type=text],select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+.msg{padding:10px 12px;border-radius:12px;background:var(--card);margin:10px 0;font-size:15px}
+.msg.err{background:var(--pink)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tab{min-height:54px;border:0;background:none;border-radius:12px;font-weight:600;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected=true]{color:var(--acc);background:var(--card)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet img{width:100%;max-height:44vh;object-fit:contain;border-radius:14px;background:var(--card)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:42px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="v-dolap">
+    <h1>Dolabım</h1>
+    <p class="sub" id="count">Kıyafetlerinin fotoğraflarını ekle, rengini ve türünü ben bulayım.</p>
+    <label class="drop" for="file"><b>+ Fotoğraf ekle</b>Galeriden seç ya da fotoğraf çek. Birden fazla seçebilirsin.<input id="file" type="file" accept="image/*" multiple></label>
+    <div id="upmsg"></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="demo">Örnek dolapla dene</button><button class="btn ghost" id="undemo" hidden>Örnek kıyafetleri kaldır</button></div>
+    <div class="chips" id="catf" style="margin:16px 0 10px"></div>
+    <div class="grid" id="items"></div>
+    <p class="empty" id="noitems" hidden>Henüz kıyafet yok. Yukarıdan ilk fotoğrafını ekle ya da "Örnek dolapla dene"ye dokun.</p>
+  </section>
+
+  <section id="v-kombin" hidden>
+    <h1>Bugün ne giysem?</h1>
+    <p class="sub">Durumu ve havayı seç, dolabındakilerden bu sezonun trendlerine uygun kombinler hazırlayayım. Her şey telefonunda, ücretsiz çalışır.</p>
+    <label class="f">Nereye?</label><div class="chips" id="occ"></div>
+    <label class="f">Hava nasıl?</label><div class="chips" id="wea"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="go">Kombin öner</button></div>
+    <div id="kmsg"></div>
+    <details class="card" style="margin-top:16px"><summary id="t-sum" style="cursor:pointer;font-weight:700;min-height:28px">Bu sezonun trendleri</summary><p class="tip" id="t-meta" style="margin:8px 0"></p><p id="t-body" style="white-space:pre-line;font-size:15px;margin:0"></p></details>
+    <div id="sugs" style="margin-top:14px"></div>
+  </section>
+
+  <section id="v-kayit" hidden>
+    <h1>Kaydettiğim kombinler</h1>
+    <p class="sub">Beğendiğin kombinler burada durur.</p>
+    <div id="saved"></div>
+    <p class="empty" id="nosaved" hidden>Henüz kayıtlı kombin yok. Kombin sekmesinden bir öneri kaydet.</p>
+  </section>
+</main>
+
+<nav role="tablist">
+  <button class="tab" role="tab" data-v="dolap" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V9l9 6.5c.8.6.4 1.5-.5 1.5h-17c-.9 0-1.3-.9-.5-1.5L12 9"/></svg>Dolap</button>
+  <button class="tab" role="tab" data-v="kombin" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>Kombin</button>
+  <button class="tab" role="tab" data-v="kayit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Kayıtlı</button>
+</nav>
+
+<div class="sheet" id="sheet"><div>
+  <img id="s-img" alt="">
+  <label class="f" for="s-cat">Kategori</label><select id="s-cat"></select>
+  <label class="f" for="s-name">Ne olduğu</label><input id="s-name" type="text">
+  <label class="f" for="s-color">Renk</label><input id="s-color" type="text">
+  <label class="f" for="s-style">Stil</label><select id="s-style"></select>
+  <label class="f" for="s-season">Mevsim</label><select id="s-season"><option>Her mevsim</option><option>Kış</option><option>Bahar/Sonbahar</option><option>Yaz</option></select>
+  <div class="row" style="margin-top:16px"><button class="btn" id="s-save">Kaydet</button><button class="btn ghost" id="s-close">Kapat</button><button class="btn ghost" id="s-del" style="margin-left:auto">Sil</button></div>
+  <p class="msg err" id="s-confirm" hidden>Emin misin? <button class="btn" id="s-del2" style="margin-left:8px">Evet, sil</button></p>
+</div></div>
+
+<script>
+{
+const CATS=["Üst","Alt","Elbise/Tulum","Dış giyim","Ayakkabı","Aksesuar"];
+const OCC=["Günlük","İş/Okul","Akşam yemeği","Spor","Özel gün","Seyahat"];
+const WEA=["Soğuk","Serin","Ilık","Sıcak"];
+const STY=["Rahat","Şık","Spor","Klasik"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const low=s=>String(s||"").toLocaleLowerCase("tr");
+let items=[],outfits=[],catF="Tümü",occ="Günlük",wea=WEA[defaultWeather()],cur=null,lastSugs=[],trend={"season": "Kış 2026-27", "updated": "2026-12-11", "summary": "Siyahın yerini sıcak kahveler alıyor; renk tek bir değerli taş tonuyla (bordo, mor, zümrüt, kobalt) aksan olarak geliyor; spor ve şık parçalar aynı kombinde buluşuyor.", "colors": {"base": ["Kahve", "Koyu kahve", "Konyak", "Krem", "Kırık beyaz", "Lacivert", "Petrol"], "accent": ["Bordo", "Mor", "Zümrüt", "Yeşil", "Kobalt", "Hardal", "Pembe"], "neutral": ["Gri", "Bej", "Camel", "Siyah", "Beyaz", "Mavi", "Açık mavi", "Haki"], "avoid": ["Kırmızı", "Sarı"]}, "pairs": [["Kahve", "Krem"], ["Kahve", "Bordo"], ["Kahve", "Petrol"], ["Koyu kahve", "Krem"], ["Bordo", "Camel"], ["Bordo", "Lacivert"], ["Zümrüt", "Kahve"], ["Zümrüt", "Krem"], ["Yeşil", "Konyak"], ["Kobalt", "Krem"], ["Hardal", "Lacivert"], ["Mor", "Gri"]], "pieces": ["deri ceket", "boxy", "şörling", "kaban", "trençkot", "puffer", "mont", "fair isle", "kaşmir", "örgü", "kazak", "hırka", "saten", "overshirt", "polo", "rugby", "pileli", "bol paça", "eşofman", "süet", "ekose", "düz kesim", "atkı", "kravat", "çanta", "iki renkli", "bot", "kadife", "jakar"], "avoid": ["biker", "tayt", "peplum", "sert", "dar kesim"], "tips": ["Kabanı önü açık giy, içteki katmanlar görünsün.", "Kazağın üstüne gömlek yakası çıkar, katmanlı görünüm bu sezonun favorisi.", "Renkli parçayı tek tut, gerisini nötr bırak.", "Farklı dokuları (örgü, süet, deri) aynı renk ailesinde birleştir.", "Takıyı ve aksesuarı görünür seç; bu sezon minimal değil."], "rules": "Özet: siyahın yerini sıcak kahveler alıyor; renk tek bir değerli taş tonuyla (bordo, mor, zümrüt, kobalt) aksan olarak geliyor; spor ve şık parçalar aynı kombinde buluşuyor.\nRenkler: taban çikolata, konyak, mocha, krem, kırık beyaz, lacivert, petrol. Trend: bordo/şarap, patlıcan moru, zümrüt, fıstık yeşili, kobalt, hardal, mauve. Kiraz kırmızısı, sarı, baştan aşağı bej ana renk olmasın.\nUyum: en fazla 2-3 renk, biri baskın. Kahve+krem/bordo/petrol; bordo+camel/lacivert; yeşil+kahve/krem/konyak. Siyah yerine koyu kahve.\nÖne çıkanlar: boxy deri ceket, şörling yakalı mont, koza kaban, trençkot, puffer; Fair Isle kazak, kaşmir, saten gömlek, overshirt, polo; pileli bol paça, şık parçayla eşofman altı, süet pantolon, ekose etek, düz kesim jean; XXL atkı, kravat, iri tokalı çanta, bot.\nFormüller: spor+şık; zengin kumaş+sade parça; iddialı kaban+sade içlik; katmanlama; monokrom farklı dokularla; nötr+tek aksan.\nKaçın: baştan aşağı bej, birden fazla iddialı desen, tayt+oversize hırka+bot üçlüsü, sert dar terzilik, biker ceket, aşırı minimal kombin."};
+function defaultWeather(){const m=new Date().getMonth();return m<=1||m===11?0:m<=4||m>=9?1:m<=5||m===8?2:3}
+const SH={
+top:'<path d="M38 22 L50 16 Q60 26 70 16 L82 22 L104 46 L92 58 L84 50 L84 136 L36 136 L36 50 L28 58 L16 46Z"/>',
+pants:'<path d="M36 14 H84 L90 146 H66 L60 60 L54 146 H30Z"/><path d="M36 26 H84" stroke="#0003" stroke-width="2"/>',
+skirt:'<path d="M40 26 H80 L98 128 H22Z"/><path d="M40 34 H80" stroke="#0003" stroke-width="2"/>',
+coat:'<path d="M38 14 L50 10 L60 30 L70 10 L82 14 L106 40 L100 120 L88 118 L86 150 L34 150 L32 118 L20 120 L14 40Z"/><path d="M60 30 V150" stroke="#0003" stroke-width="2"/>',
+jacket:'<path d="M38 22 L50 18 L60 36 L70 18 L82 22 L104 46 L98 110 L86 108 L86 122 L34 122 L34 108 L22 110 L16 46Z"/><path d="M60 36 V122" stroke="#0003" stroke-width="2"/>',
+shoe:'<path d="M18 104 Q20 84 34 82 L52 80 Q62 92 78 94 L98 98 Q106 104 104 114 L18 114Z"/><path d="M18 114 H104" stroke="#0004" stroke-width="5"/>',
+boot:'<path d="M34 40 H64 L66 92 L94 100 Q104 106 102 118 L32 118Z"/><path d="M32 118 H102" stroke="#0004" stroke-width="6"/>',
+scarf:'<path d="M30 30 Q60 46 90 30 L92 44 Q76 54 70 56 L74 140 L54 140 L52 60 Q40 54 28 44Z"/><path d="M54 140 v8 M60 140 v8 M66 140 v8 M72 140 v8" stroke="#0004" stroke-width="2"/>',
+bag:'<path d="M42 56 Q42 30 60 30 Q78 30 78 56" fill="none" stroke-width="6"/><rect x="26" y="56" width="68" height="70" rx="8"/><rect x="54" y="72" width="12" height="9" rx="2" fill="#c9a24a"/>'};
+function demoImg(it){const c=it.hex||"#888";const sh=(SH[it.demo]||SH.top).replace('fill="none" stroke-width="6"/>','fill="none" stroke-width="6" stroke="'+c+'"/>');return"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect width="120" height="160" fill="#ecebe7"/><g fill="'+c+'" stroke="#0002" stroke-width="1">'+sh+'</g></svg>')}
+const DEMO=[["top","#efe6d6","Krem kaşmir kazak","Üst","Krem","Kış","yumuşak, şık"],["top","#6d1f2b","Bordo örgü kazak","Üst","Bordo","Kış","sıcak, klasik"],["top","#fafafa","Beyaz pamuklu gömlek","Üst","Beyaz","Her mevsim","sade, şık"],["top","#1f2a44","Lacivert polo tişört","Üst","Lacivert","Bahar/Sonbahar","spor şık"],["top","#9a9a9e","Gri kapüşonlu sweatshirt","Üst","Gri","Her mevsim","rahat, sokak"],["pants","#5a3b2a","Kahve pileli bol paça pantolon","Alt","Kahve","Kış","rahat terzilik"],["pants","#4a6a8f","Düz kesim mavi jean","Alt","Mavi","Her mevsim","günlük"],["pants","#8c8c90","Gri eşofman altı","Alt","Gri","Her mevsim","spor"],["skirt","#8a6d4f","Ekose midi etek","Alt","Kahve-camel ekose","Kış","klasik"],["coat","#b98a5a","Camel uzun kaban","Dış giyim","Camel","Kış","şık, klasik"],["jacket","#4a2f22","Kahve boxy deri ceket","Dış giyim","Koyu kahve","Bahar/Sonbahar","sokak, şık"],["coat","#26262a","Siyah puffer mont","Dış giyim","Siyah","Kış","spor, outdoor"],["shoe","#8b4a24","Konyak loafer","Ayakkabı","Konyak","Her mevsim","şık"],["shoe","#f2f2f2","Beyaz spor ayakkabı","Ayakkabı","Beyaz","Her mevsim","spor"],["boot","#4a3426","Kahve bağcıklı bot","Ayakkabı","Kahve","Kış","outdoor"],["scarf","#1f6b52","Zümrüt yeşili atkı","Aksesuar","Zümrüt","Kış","renk aksanı"],["bag","#2b2b2e","Siyah deri çanta","Aksesuar","Siyah","Her mevsim","şık"]];
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function alert2(sel,t,err=true){const el=$(sel);el.innerHTML="";if(!t)return;const p=document.createElement("p");p.className="msg"+(err?" err":"");p.textContent=t;el.append(p)}
+
+/* ---------- telefonda saklama (IndexedDB) ---------- */
+let idb=null;
+function openDb(){return new Promise((res,rej)=>{const r=indexedDB.open("kombin",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("items",{keyPath:"id"});d.createObjectStore("photos");d.createObjectStore("outfits",{keyPath:"id"});d.createObjectStore("kv")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(store,mode,fn){return new Promise((res,rej)=>{const t=idb.transaction(store,mode);const s=t.objectStore(store);let out;const r=fn(s);if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}
+const all=st=>tx(st,"readonly",s=>s.getAll());
+const put=(st,v,k)=>tx(st,"readwrite",s=>k===undefined?s.put(v):s.put(v,k));
+const del=(st,k)=>tx(st,"readwrite",s=>s.delete(k));
+const get=(st,k)=>tx(st,"readonly",s=>s.get(k));
+const urls={};
+async function photoUrl(id){if(urls[id])return urls[id];const b=await get("photos",id);if(!b)return"";return urls[id]=URL.createObjectURL(b)}
+const imgUrl=it=>it.demo?demoImg(it):(urls[it.id]||"");
+async function loadAll(){items=(await all("items")).sort((a,b)=>(b.created||0)-(a.created||0));for(const it of items)if(!it.demo)await photoUrl(it.id);outfits=(await all("outfits")).sort((a,b)=>(b.created||0)-(a.created||0));renderItems();renderSaved()}
+
+/* ---------- sezon trendleri: internetten ücretsiz dosya ---------- */
+async function loadTrend(){
+  try{const t=await get("kv","trend");if(t&&t.colors&&t.updated>=trend.updated)trend=t}catch(e){}
+  renderTrend();
+  try{const r=await fetch("trends.json",{cache:"no-cache"});if(r.ok){const t=await r.json();if(t&&t.colors&&t.rules){trend=t;await put("kv",t,"trend");renderTrend()}}}catch(e){}
+}
+function renderTrend(){$("#t-sum").textContent=`Bu sezonun trendleri: ${trend.season}`;$("#t-meta").textContent=`Son güncelleme ${new Date(trend.updated+"T12:00").toLocaleDateString("tr-TR")}. İnternete bağlandığında her sezon kendiliğinden yenilenir.`;$("#t-body").textContent=trend.rules}
+
+/* ---------- renk bulma: fotoğraftaki baskın renk ---------- */
+const PAL=[["Siyah","#1a1a1a"],["Beyaz","#f5f5f5"],["Krem","#ece3d0"],["Bej","#d8c3a5"],["Camel","#b98a5a"],["Konyak","#8b4a24"],["Kahve","#5a3b2a"],["Koyu kahve","#3b2a20"],["Gri","#8c8c90"],["Antrasit","#3d3f44"],["Lacivert","#1f2a44"],["Mavi","#4a6a8f"],["Açık mavi","#a9c4e0"],["Petrol","#1f4f5a"],["Haki","#6b6b45"],["Bordo","#6d1f2b"],["Kırmızı","#c0262d"],["Pembe","#e8a2b4"],["Mor","#5b3566"],["Zümrüt","#1f6b52"],["Yeşil","#4f8a4b"],["Kobalt","#2b44c0"],["Hardal","#c9a227"],["Sarı","#f0d43a"],["Turuncu","#e07a2e"]];
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function lab([r,g,b]){const f=c=>{c/=255;return c>.04045?((c+.055)/1.055)**2.4:c/12.92};const R=f(r),G=f(g),B=f(b);let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;const t=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;x=t(x);y=t(y);z=t(z);return[116*y-16,500*(x-y),200*(y-z)]}
+const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const PALAB=PAL.map(([n,h])=>[n,lab(hex2rgb(h))]);
+function nameColor(rgb){const L=lab(rgb);let best=PALAB[0],d=1e9;for(const p of PALAB){const e=dE(L,p[1]);if(e<d){d=e;best=p}}return best[0]}
+function dominantColor(img){
+  const S=64,c=document.createElement("canvas");c.width=S;c.height=S;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,S,S);const d=g.getImageData(0,0,S,S).data;
+  const px=(x,y)=>{const i=(y*S+x)*4;return[d[i],d[i+1],d[i+2]]};
+  const border=[];for(let i=0;i<S;i++){border.push(px(i,0),px(i,S-1),px(0,i),px(S-1,i))}
+  const bg=border.reduce((a,p)=>[a[0]+p[0],a[1]+p[1],a[2]+p[2]],[0,0,0]).map(v=>v/border.length),bgL=lab(bg);
+  let pts=[];for(let y=Math.floor(S*.15);y<S*.85;y++)for(let x=Math.floor(S*.15);x<S*.85;x++){const p=px(x,y);if(dE(lab(p),bgL)>14)pts.push(p)}
+  if(pts.length<80){pts=[];for(let y=Math.floor(S*.3);y<S*.7;y++)for(let x=Math.floor(S*.3);x<S*.7;x++)pts.push(px(x,y))}
+  let cs=[pts[0],pts[Math.floor(pts.length/2)],pts[pts.length-1]],asg=[];
+  for(let it=0;it<8;it++){const sum=cs.map(()=>[0,0,0,0]);for(const p of pts){let bi=0,bd=1e9;cs.forEach((c,i)=>{const e=(c[0]-p[0])**2+(c[1]-p[1])**2+(c[2]-p[2])**2;if(e<bd){bd=e;bi=i}});const s=sum[bi];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++}cs=sum.map((s,i)=>s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:cs[i]);asg=sum.map(s=>s[3])}
+  return nameColor(cs[asg.indexOf(Math.max(...asg))]);
+}
+
+/* ---------- kıyafet tanıma: telefonda çalışan ücretsiz görsel model ---------- */
+const MAP=[[/jersey|t-shirt|tee shirt/,"Üst","Tişört","Rahat"],[/sweatshirt/,"Üst","Sweatshirt","Spor"],[/cardigan/,"Üst","Hırka","Rahat"],[/pajama|military uniform|bulletproof vest/,"Üst","Üst","Rahat"],[/jean|denim/,"Alt","Jean","Rahat"],[/miniskirt|overskirt|hoopskirt|sarong/,"Alt","Etek","Şık"],[/swimming trunks/,"Alt","Şort","Rahat"],[/trench coat/,"Dış giyim","Trençkot","Klasik"],[/fur coat/,"Dış giyim","Kürk mont","Şık"],[/lab coat|cloak|poncho/,"Dış giyim","Kaban","Klasik"],[/\bsuit\b/,"Dış giyim","Blazer ceket","Şık"],[/gown|kimono|abaya|vestment/,"Elbise/Tulum","Elbise","Şık"],[/running shoe/,"Ayakkabı","Spor ayakkabı","Spor"],[/loafer/,"Ayakkabı","Loafer","Şık"],[/boot/,"Ayakkabı","Bot","Rahat"],[/sandal|clog/,"Ayakkabı","Sandalet","Rahat"],[/stole|feather boa/,"Aksesuar","Atkı","Şık"],[/windsor tie|bow tie/,"Aksesuar","Kravat","Şık"],[/sunglass/,"Aksesuar","Güneş gözlüğü","Şık"],[/purse|wallet|backpack|mailbag/,"Aksesuar","Çanta","Şık"],[/cowboy hat|sombrero|bonnet/,"Aksesuar","Şapka","Rahat"],[/necklace/,"Aksesuar","Kolye","Şık"],[/buckle/,"Aksesuar","Kemer","Klasik"],[/mitten/,"Aksesuar","Eldiven","Rahat"],[/sock/,"Aksesuar","Çorap","Rahat"]];
+let modelP=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)})}
+function getModel(){if(!modelP)modelP=(async()=>{await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js");await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js");return await window.mobilenet.load({version:2,alpha:1})})().catch(e=>{modelP=null;throw e});return modelP}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))]);
+function guessSeason(name,cat){const n=low(name);if(/kaban|mont|kazak|bot|atkı|kaşmir|örgü|kürk|şörling|puffer|eldiven|kadife/.test(n))return"Kış";if(/şort|sandalet|askılı|mayo|keten/.test(n))return"Yaz";if(cat==="Dış giyim")return"Bahar/Sonbahar";return"Her mevsim"}
+async function recognize(img){
+  const color=dominantColor(img);let cat="Üst",type="Üst",style="Rahat",sure=false;
+  try{const m=await withTimeout(getModel(),25000);const preds=await m.classify(img,8);for(const p of preds){const hit=MAP.find(([re])=>re.test(p.className));if(hit&&p.probability>.04){[,cat,type,style]=hit;sure=p.probability>.25;break}}}catch(e){}
+  const name=`${color} ${low(type)}`;
+  return{cat,name:name.charAt(0).toLocaleUpperCase("tr")+name.slice(1),color,season:guessSeason(type,cat),styleKey:style,check:!sure};
+}
+
+/* ---------- sekmeler, çipler ---------- */
+function show(v){for(const t of document.querySelectorAll(".tab"))t.setAttribute("aria-selected",t.dataset.v===v);for(const s of["dolap","kombin","kayit"])$("#v-"+s).hidden=s!==v;try{localStorage.setItem("tab",v)}catch(e){}window.scrollTo(0,0)}
+for(const t of document.querySelectorAll(".tab"))t.addEventListener("click",()=>show(t.dataset.v));
+try{const t=localStorage.getItem("tab");if(t)show(t)}catch(e){}
+function chips(el,list,getv,set){el.innerHTML=list.map(x=>`<button class="chip" aria-pressed="${x===getv()}">${esc(x)}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;set(b.textContent);chips(el,list,getv,set)}}
+chips($("#occ"),OCC,()=>occ,v=>occ=v);chips($("#wea"),WEA,()=>wea,v=>wea=v);
+$("#s-cat").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+$("#s-style").innerHTML=STY.map(c=>`<option>${esc(c)}</option>`).join("");
+
+/* ---------- dolap ---------- */
+function renderItems(){
+  const counts={};for(const it of items)counts[it.cat]=(counts[it.cat]||0)+1;
+  const cats=["Tümü",...CATS.filter(c=>counts[c])];if(!cats.includes(catF))catF="Tümü";
+  chips($("#catf"),cats,()=>catF,v=>{catF=v;renderItems()});
+  const list=items.filter(it=>catF==="Tümü"||it.cat===catF);
+  $("#items").innerHTML=list.map(it=>`<button class="tile${it.pending?" wait":""}" data-id="${esc(it.id)}" aria-label="${esc(it.name||it.cat)}"><img src="${esc(it.local||imgUrl(it))}" alt="" loading="lazy">${it.check?'<span class="chk">Kontrol et</span>':""}<span class="tag">${esc(it.name||it.cat)}</span></button>`).join("");
+  $("#noitems").hidden=items.length>0;
+  const hasDemo=items.some(x=>x.demo);$("#demo").hidden=hasDemo;$("#undemo").hidden=!hasDemo;
+  $("#count").textContent=items.length?`${items.length} parça · ${CATS.filter(c=>counts[c]).map(c=>c+" "+counts[c]).join(", ")}`:"Kıyafetlerinin fotoğraflarını ekle, rengini ve türünü ben bulayım.";
+}
+$("#items").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const it=items.find(x=>x.id===b.dataset.id);if(!it||it.pending)return;openSheet(it)});
+function openSheet(it){cur=it;$("#s-img").src=imgUrl(it);$("#s-cat").value=it.cat;$("#s-name").value=it.name||"";$("#s-color").value=it.color||"";$("#s-season").value=it.season||"Her mevsim";$("#s-style").value=styleOf(it);$("#s-confirm").hidden=true;$("#sheet").classList.add("on")}
+const closeSheet=()=>{$("#sheet").classList.remove("on");cur=null};
+$("#s-close").onclick=closeSheet;$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+$("#s-save").onclick=async()=>{if(!cur)return;const d={...cur,cat:$("#s-cat").value,name:$("#s-name").value.trim(),color:$("#s-color").value.trim(),season:$("#s-season").value,styleKey:$("#s-style").value,check:false};delete d.local;delete d.pending;try{await put("items",d);closeSheet();await loadAll()}catch(e){alert2("#upmsg","Kaydedilemedi, tekrar dene.")}};
+$("#s-del").onclick=()=>$("#s-confirm").hidden=false;
+$("#s-del2").onclick=async()=>{if(!cur)return;const it=cur;try{await del("items",it.id);await del("photos",it.id);if(urls[it.id]){URL.revokeObjectURL(urls[it.id]);delete urls[it.id]}closeSheet();await loadAll()}catch(e){alert2("#upmsg","Silinemedi, tekrar dene.")}};
+$("#demo").onclick=async()=>{const t=Date.now();for(const [i,d] of DEMO.entries())await put("items",{id:"demo-"+(i+1),demo:d[0],hex:d[1],name:d[2],cat:d[3],color:d[4],season:d[5],style:d[6],created:t-i});await loadAll();alert2("#upmsg","17 örnek kıyafet eklendi. Şimdi Kombin sekmesinden öneri alabilirsin.",false)};
+$("#undemo").onclick=async()=>{for(const it of items.filter(x=>x.demo))await del("items",it.id);alert2("#upmsg","");await loadAll()};
+
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=new Image();img.src=url;await img.decode();const k=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+  finally{URL.revokeObjectURL(url)}
+}
+$("#file").addEventListener("change",async e=>{
+  const files=[...e.target.files];e.target.value="";if(!files.length)return;alert2("#upmsg","");let unsure=0;
+  for(const f of files){
+    const id=nid();
+    try{const blob=await shrink(f);const local=URL.createObjectURL(blob);items.unshift({id,cat:"Üst",name:"",pending:true,local});renderItems();
+      const img=new Image();img.src=local;await img.decode();
+      const info=await recognize(img);if(info.check)unsure++;
+      await put("photos",blob,id);urls[id]=local;
+      await put("items",{id,...info,created:Date.now()});await loadAll();
+    }catch(err){items=items.filter(x=>x.id!==id);renderItems();alert2("#upmsg",`Bir fotoğraf eklenemedi (${f.name}).`)}
+  }
+  if(unsure)alert2("#upmsg",`${unsure} kıyafetten emin olamadım. "Kontrol et" yazanlara dokunup türünü düzelt; öneriler daha iyi olur.`,false);
+});
+
+/* ---------- kombin motoru: trend kurallarıyla puanlama ---------- */
+function colorKey(it){const c=low(it.color);let best="";for(const [n] of PAL){const l=low(n);if(c.includes(l)&&l.length>best.length)best=n}return best||it.color||""}
+function styleOf(it){if(it.styleKey)return it.styleKey;const s=low((it.style||"")+" "+it.name);if(/spor|outdoor|eşofman|sweatshirt|puffer/.test(s))return"Spor";if(/şık|saten|loafer|blazer|kaban|deri çanta/.test(s))return"Şık";if(/klasik/.test(s))return"Klasik";return"Rahat"}
+const inList=(c,l)=>(l||[]).some(x=>low(x)===low(c));
+const isAccent=c=>inList(c,trend.colors.accent)||inList(c,trend.colors.avoid)||["Kırmızı","Pembe","Mor","Zümrüt","Yeşil","Kobalt","Hardal","Sarı","Turuncu","Bordo"].includes(c);
+const BROWN=["Kahve","Koyu kahve","Konyak","Camel","Bej","Krem"];
+const FIT={"Günlük":{Rahat:1,Spor:.5,Şık:.5,Klasik:.7},"İş/Okul":{Şık:1,Klasik:1,Rahat:.2,Spor:-.8},"Akşam yemeği":{Şık:1.2,Klasik:.8,Rahat:0,Spor:-1},"Spor":{Spor:1.8,Rahat:.6,Şık:-1.6,Klasik:-1.6},"Özel gün":{Şık:1.5,Klasik:1,Rahat:-.5,Spor:-1.5},"Seyahat":{Rahat:1.2,Spor:.8,Şık:.2,Klasik:.4}};
+const OCCW={"Günlük":"rahat gün","İş/Okul":"ofis şıklığı","Akşam yemeği":"akşam şıklığı","Spor":"hareketli gün","Özel gün":"özel gün görünümü","Seyahat":"yolculuk rahatlığı"};
+function score(parts){
+  let s=0;const why=[],tips=[],miss=[];
+  const cols=parts.map(colorKey),main=parts.filter(p=>["Üst","Alt","Elbise/Tulum","Dış giyim"].includes(p.cat)).map(colorKey);
+  const acc=[...new Set(cols.filter(isAccent))];
+  if(acc.length===1){s+=3;why.push(`Nötr taban üstüne tek ${low(acc[0])} aksan: sezonun "nötr + tek renk" formülü.`)}
+  else if(acc.length>1)s-=2.5*(acc.length-1);
+  else if(cols.length>=3&&cols.every(c=>BROWN.includes(c))){s+=2.5;why.push("Baştan aşağı kahve tonları: farklı dokularla monokrom görünüm bu sezon çok güçlü.")}
+  else s+=.5;
+  const base=[...new Set(cols.filter(c=>inList(c,trend.colors.base)))];s+=Math.min(2,base.length)*.8;
+  if(base.some(c=>/kahve|konyak/i.test(c))&&why.length<2)why.push("Taban renk kahve: bu sezon siyahın yerini aldı.");
+  for(const [a,b] of trend.pairs||[])if(cols.includes(a)&&cols.includes(b)&&a!==b){s+=2;why.push(`${a} ile ${low(b)} bu sezonun uyumlu ikilisi.`);break}
+  if(main.some(c=>inList(c,trend.colors.avoid)))s-=2;
+  if(cols.filter(c=>c==="Siyah").length>=3){s-=2.5;tips.push("Siyahlardan birini koyu kahveyle değiştirirsen daha güncel durur.")}
+  if(cols.length>=3&&cols.every(c=>["Bej","Krem","Beyaz"].includes(c))){s-=1.5;tips.push("Baştan aşağı bej bu sezon sönük kalıyor; bir renk aksanı ekle.")}
+  let ph=0;for(const p of parts){const n=low(p.name);const k=(trend.pieces||[]).find(x=>n.includes(low(x)));if(k&&ph<3){ph++;s+=1;if(why.length<3&&ph===1)why.push(`${p.name} bu sezonun öne çıkan parçalarından.`)}if((trend.avoid||[]).some(x=>n.includes(low(x))))s-=2}
+  const st=parts.map(styleOf),fit=FIT[occ]||FIT["Günlük"];for(const x of st)s+=fit[x]??0;
+  if(st.filter(x=>x==="Spor").length===1&&st.filter(x=>x==="Şık"||x==="Klasik").length>=2&&["Günlük","İş/Okul","Akşam yemeği","Seyahat"].includes(occ)){s+=1.5;why.push("Spor bir parçayı şık parçalarla karıştırmak bu sezonun trendi.")}
+  const outer=parts.find(p=>p.cat==="Dış giyim"),shoe=parts.find(p=>p.cat==="Ayakkabı");
+  for(const p of parts){if(wea==="Soğuk"){if(p.season==="Yaz")s-=2;if(p.season==="Kış")s+=.7}if(wea==="Sıcak"){if(p.season==="Kış")s-=2;if(p.season==="Yaz")s+=.7}if(wea==="Ilık"&&p.season==="Kış")s-=1.2}
+  if(wea==="Soğuk"){if(!outer){s-=3;miss.push("Sıcak tutacak bir kaban ya da mont")}else tips.push("Kabanı önü açık giy, içteki katmanlar görünsün.")}
+  if(wea==="Serin"&&outer)s+=.8;
+  if(wea==="Ilık"&&outer&&outer.season==="Kış")s-=1.5;
+  if(wea==="Sıcak"&&outer)s-=2;
+  if(!shoe){s-=1.5;miss.push("Uygun bir ayakkabı")}
+  if(outer&&(isAccent(colorKey(outer))||(trend.pieces||[]).some(x=>low(outer.name).includes(low(x))))&&parts.filter(p=>p!==outer&&["Üst","Alt"].includes(p.cat)).every(p=>!isAccent(colorKey(p)))&&why.length<3)why.push("İddialı dış giyim, sade içlik: dikkat kabanda kalıyor.");
+  if(!acc.length&&!miss.length&&(trend.colors.accent||[]).length)miss.push(`${trend.colors.accent[0]} ya da ${low(trend.colors.accent[2]||trend.colors.accent[1])} bir atkı veya kazakla tek renk aksanı`);
+  return{s,why,tips,miss,acc,cols};
+}
+function suggest(){
+  const by=c=>items.filter(x=>!x.pending&&x.cat===c);
+  const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const tops=shuffle(by("Üst")).slice(0,30),bots=shuffle(by("Alt")).slice(0,30),dress=by("Elbise/Tulum"),outs=[null,...by("Dış giyim")],shoes=[null,...by("Ayakkabı")],accs=by("Aksesuar");
+  const bases=[];for(const t of tops)for(const b of bots)bases.push([t,b]);for(const d of dress)bases.push([d]);
+  const cands=[];
+  for(const b of bases){let best=null;for(const o of outs)for(const sh of shoes){const parts=[...b,o,sh].filter(Boolean);const r=score(parts);if(!best||r.s>best.r.s)best={parts,r}}
+    let withAcc=best;for(const a of accs){const parts=[...best.parts,a];const r=score(parts);if(r.s>withAcc.r.s+.3)withAcc={parts,r}}
+    best=withAcc;best.s=best.r.s+Math.random()*2.5;cands.push(best)}
+  cands.sort((a,b)=>b.s-a.s);
+  const chosen=[];const isBase=p=>["Üst","Alt","Elbise/Tulum"].includes(p.cat);
+  for(const pass of [3,4,9]){for(const c of cands){if(chosen.length>=3||chosen.includes(c))continue;if(chosen.some(x=>{const sh=c.parts.filter(p=>x.parts.includes(p));return sh.filter(isBase).length>=c.parts.filter(isBase).length||sh.length>=pass}))continue;chosen.push(c)}}
+  return chosen.map(c=>{const {why,tips,miss,acc,cols}=c.r;const mono=cols.every(x=>BROWN.includes(x));
+    const title=acc.length===1?`${acc[0]} aksanlı ${OCCW[occ]}`:mono?`Kahve tonlarında ${OCCW[occ]}`:`${cols[0]||""} ${OCCW[occ]}`.trim();
+    const tip=tips[0]||trend.tips[Math.floor(Math.random()*trend.tips.length)]||"";
+    return{title:title.charAt(0).toLocaleUpperCase("tr")+title.slice(1),items:c.parts.map(p=>p.id),why:(why.length?why:["Renkler ve parçalar birbiriyle dengeli."]).slice(0,2).join(" "),tip,missing:miss[0]||"",occasion:`${occ} · ${wea}`}});
+}
+
+/* ---------- kombin ekranı ---------- */
+const byId=id=>items.find(x=>x.id===id);
+function outfitHtml(o,i,saved){
+  const parts=(o.items||[]).map(byId).filter(Boolean);
+  return `<article class="card"><h3>${esc(o.title)}</h3>${o.occasion?`<p class="tip" style="margin:-4px 0 8px">${esc(o.occasion)}</p>`:""}
+  <div class="collage">${parts.map(p=>`<figure><img src="${esc(imgUrl(p))}" alt=""><figcaption>${esc(p.name||p.cat)}</figcaption></figure>`).join("")}</div>
+  ${o.why?`<p class="why">${esc(o.why)}</p>`:""}${o.tip?`<p class="tip">İpucu: ${esc(o.tip)}</p>`:""}${o.missing?`<p class="miss">Bu kombini tamamlar: ${esc(o.missing)}</p>`:""}
+  <div class="row">${saved?`<button class="btn ghost" data-del="${esc(o.id)}">Kaldır</button>`:`<button class="btn" data-save="${i}">Kaydet</button>`}</div></article>`;
+}
+$("#go").onclick=()=>{
+  alert2("#kmsg","");const usable=items.filter(x=>!x.pending);
+  if(!usable.some(x=>x.cat==="Elbise/Tulum")&&!(usable.some(x=>x.cat==="Üst")&&usable.some(x=>x.cat==="Alt"))){alert2("#kmsg","Kombin için dolabında en az bir üst ve bir alt (ya da bir elbise) olmalı. İstersen önce örnek dolabı yükle.");return}
+  lastSugs=suggest();$("#sugs").innerHTML=lastSugs.map((o,i)=>outfitHtml(o,i,false)).join("");$("#go").textContent="Yeni öneriler";
+};
+$("#sugs").addEventListener("click",async e=>{const b=e.target.closest("[data-save]");if(!b)return;const o=lastSugs[+b.dataset.save];b.disabled=true;try{await put("outfits",{...o,id:nid(),created:Date.now()});b.textContent="Kaydedildi ✓";outfits=(await all("outfits")).sort((a,b)=>(b.created||0)-(a.created||0));renderSaved()}catch(err){b.disabled=false;alert2("#kmsg","Kaydedilemedi, tekrar dene.")}});
+$("#saved").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;b.disabled=true;await del("outfits",b.dataset.del);outfits=outfits.filter(o=>o.id!==b.dataset.del);renderSaved()});
+function renderSaved(){$("#saved").innerHTML=outfits.map((o,i)=>outfitHtml(o,i,true)).join("");$("#nosaved").hidden=outfits.length>0}
+
+/* ---------- başlangıç ---------- */
+(async()=>{
+  renderTrend();
+  try{idb=await openDb();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){alert2("#upmsg","Bu tarayıcı telefonda veri saklamaya izin vermiyor.");return}
+  await loadAll();loadTrend();
+})();
+}
+
+</script>
+</body>
+</html>

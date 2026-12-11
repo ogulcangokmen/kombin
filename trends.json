@@ -1,0 +1,26 @@
+{
+  "season": "Kış 2026-27",
+  "updated": "2026-12-11",
+  "summary": "Siyahın yerini sıcak kahveler alıyor; renk tek bir değerli taş tonuyla (bordo, mor, zümrüt, kobalt) aksan olarak geliyor; spor ve şık parçalar aynı kombinde buluşuyor.",
+  "colors": {
+    "base": ["Kahve", "Koyu kahve", "Konyak", "Krem", "Kırık beyaz", "Lacivert", "Petrol"],
+    "accent": ["Bordo", "Mor", "Zümrüt", "Yeşil", "Kobalt", "Hardal", "Pembe"],
+    "neutral": ["Gri", "Bej", "Camel", "Siyah", "Beyaz", "Mavi", "Açık mavi", "Haki"],
+    "avoid": ["Kırmızı", "Sarı"]
+  },
+  "pairs": [
+    ["Kahve", "Krem"], ["Kahve", "Bordo"], ["Kahve", "Petrol"], ["Koyu kahve", "Krem"],
+    ["Bordo", "Camel"], ["Bordo", "Lacivert"], ["Zümrüt", "Kahve"], ["Zümrüt", "Krem"],
+    ["Yeşil", "Konyak"], ["Kobalt", "Krem"], ["Hardal", "Lacivert"], ["Mor", "Gri"]
+  ],
+  "pieces": ["deri ceket", "boxy", "şörling", "kaban", "trençkot", "puffer", "mont", "fair isle", "kaşmir", "örgü", "kazak", "hırka", "saten", "overshirt", "polo", "rugby", "pileli", "bol paça", "eşofman", "süet", "ekose", "düz kesim", "atkı", "kravat", "çanta", "iki renkli", "bot", "kadife", "jakar"],
+  "avoid": ["biker", "tayt", "peplum", "sert", "dar kesim"],
+  "tips": [
+    "Kabanı önü açık giy, içteki katmanlar görünsün.",
+    "Kazağın üstüne gömlek yakası çıkar, katmanlı görünüm bu sezonun favorisi.",
+    "Renkli parçayı tek tut, gerisini nötr bırak.",
+    "Farklı dokuları (örgü, süet, deri) aynı renk ailesinde birleştir.",
+    "Takıyı ve aksesuarı görünür seç; bu sezon minimal değil."
+  ],
+  "rules": "Özet: siyahın yerini sıcak kahveler alıyor; renk tek bir değerli taş tonuyla (bordo, mor, zümrüt, kobalt) aksan olarak geliyor; spor ve şık parçalar aynı kombinde buluşuyor.\nRenkler: taban çikolata, konyak, mocha, krem, kırık beyaz, lacivert, petrol. Trend: bordo/şarap, patlıcan moru, zümrüt, fıstık yeşili, kobalt, hardal, mauve. Kiraz kırmızısı, sarı, baştan aşağı bej ana renk olmasın.\nUyum: en fazla 2-3 renk, biri baskın. Kahve+krem/bordo/petrol; bordo+camel/lacivert; yeşil+kahve/krem/konyak. Siyah yerine koyu kahve.\nÖne çıkanlar: boxy deri ceket, şörling yakalı mont, koza kaban, trençkot, puffer; Fair Isle kazak, kaşmir, saten gömlek, overshirt, polo; pileli bol paça, şık parçayla eşofman altı, süet pantolon, ekose etek, düz kesim jean; XXL atkı, kravat, iri tokalı çanta, bot.\nFormüller: spor+şık; zengin kumaş+sade parça; iddialı kaban+sade içlik; katmanlama; monokrom farklı dokularla; nötr+tek aksan.\nKaçın: baştan aşağı bej, birden fazla iddialı desen, tayt+oversize hırka+bot üçlüsü, sert dar terzilik, biker ceket, aşırı minimal kombin."
+}
